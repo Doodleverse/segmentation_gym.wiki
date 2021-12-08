@@ -89,7 +89,7 @@ The model training script uses a learning rate scheduler to cycle through a rang
 * `MAX_LR`: (float) The maximum learning rate, must be > `MIN_LR`
 
 
-## Dataset creation and Image augmentation configs:
+### Dataset creation and Image augmentation configs:
 This program is structured to carry out augmentation of labeled training/validation datasets. The program `make_dataset.py` first generates a new set of augmented imagery and encodes those data (only) into datasets. The model therefore is trained using the augmented data only; they are split into train and validation subsets. The original imagery is therefore free to be used as a 'hold-out' test set to further evaluate the performance of the model. Augmentation is designed to regularize the model (i.e. prevent it from overfitting) by transforming imagery and label pairs in random ways within limits. Those limits are set using the parameters below.
 
 * `AUG_ROT`: (integer) the maximum amount of random image rotation in degrees, typically <10
