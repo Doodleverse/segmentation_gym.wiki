@@ -3,9 +3,12 @@ This section describes retraining a model using the provided datasets.
 
 *Note*: you require an NVIDIA GPU with >6GB memory to train models from scratch using datasets
 
-1. Make sure you have the dataset and the config file, which should be in  `/Users/Someone/my_segmentation_zoo_datasets` in the appropraite directories.
+The following instructions assume you have already run `make_datasets` to create .npz format files that contain all your data for model training and validation. 
 
-2. Now navigate to the directory with the code ( ` cd /segmentation_zoo/unet` and train the model with:
+
+1. Make sure you have the dataset and the config file, which may be in a folder like `/Users/Someone/my_segmentation_zoo_datasets` in the appropriate directories.
+
+2. Now navigate to the directory with the code ( ` cd /segmentation_zoo/unet` ) and train the model with:
 
 ```
 python train_model.py
