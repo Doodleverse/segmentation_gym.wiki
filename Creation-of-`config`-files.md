@@ -1,0 +1,106 @@
+## Writing the config file is the hardest and most crucial part of the workflow
+
+Configuration or `config` files are [JSON format](https://en.wikipedia.org/wiki/JSON) and are the place where all relevant parameters are set.
+
+An example config file:
+
+```
+{
+    "TARGET_SIZE": [768,768],
+    "MODEL": "resunet",
+    "NCLASSES": 4,
+    "BATCH_SIZE": 7,
+    "N_DATA_BANDS": 3,
+    "DO_TRAIN": true,
+    "PATIENCE": 10,
+    "MAX_EPOCHS": 100,
+    "VALIDATION_SPLIT": 0.2,
+    "FILTERS":8,
+    "KERNEL":7,
+    "STRIDE":1,
+    "DROPOUT":0.1,
+    "DROPOUT_CHANGE_PER_LAYER":0.0,
+    "DROPOUT_TYPE":"standard",
+    "USE_DROPOUT_ON_UPSAMPLING":false,
+    "ROOT_STRING": "hatteras_l8_aug_768",
+    "FILTER_VALUE": 3,
+    "DOPLOT": true,
+    "USEMASK": false,
+    "RAMPUP_EPOCHS": 10,
+    "SUSTAIN_EPOCHS": 0.0,
+    "EXP_DECAY": 0.9,
+    "START_LR":  1e-7,
+    "MIN_LR": 1e-7,
+    "MAX_LR": 1e-4,
+    "AUG_ROT": 0,
+    "AUG_ZOOM": 0.05,
+    "AUG_WIDTHSHIFT": 0.05,
+    "AUG_HEIGHTSHIFT": 0.05,
+    "AUG_HFLIP": false,
+    "AUG_VFLIP": false,
+    "AUG_LOOPS": 1,
+    "AUG_COPIES": 3,
+    "TESTTIMEAUG": false
+  }
+```
+
+Notice the last entry does *NOT* have a comma. It does not matter what order the variables are specified as, but you must use the names of the variables exactly as is described here. A description of the variables is provided below
+
+
+### Model Description configs:
+* `TARGET_SIZE`: list of integer image dimensions to write to dataset and use to build and use models. This doesn't have to be the sample image dimension (it would typically be significantly smaller due to memory constraints) but it should ideally have the same aspect ratio. The target size must be compatible with the cardinality of the model. Use a `TARGET_SIZE` that makes sense for your problem, that conforms roughly with the dimensions of the imagery and labels you have for model training, and that fits in available GPU memory. You might be very surprised at the accuracy and utility of models trained with significantly downsized imagery.
+* `MODEL` : (string) specify which model you want to use, options are "unet","resunet", "simple_unet", "simple_resunet", and "satunet".
+* `NCLASSES`: (integer) number of classes (1 = binary e.g water/no water). For multiclass segmentations, enumerate the number of classes not including a null class. For example, for 4 classes, use `NCLASSES`=4
+* `BATCH_SIZE`: (integer) number of images to use in a batch. Typically better to use larger batch sizes but also uses more memory
+* `N_DATA_BANDS`: (integer) number of input image bands. Typically 3 (for an RGB image, for example) or 4 (e.g. near-IR or DEM, or other relevant raster info you have at coincident resolution and coverage). Currently cannot be more than 4.
+* `DO_TRAIN`: (bool) `true` to retrain model from scratch. Otherwise, program will use existing model weights and evaluate the model based on the validation set
+
+### Model Training configs:
+
+* `PATIENCE`: (integer) the number of epochs with no improvement in validation loss to wait before exiting model training
+* `MAX_EPOCHS`: (integer) the maximum number of epochs to train the model over. Early stopping should ensure this maximum is never reached
+* `VALIDATION_SPLIT`: (float) the proportion of the dataset to use for validation. The rest will be used for model training. Typically in the range 0.5 -- 0.9 for model training on large datasets
+* `LOSS`: one of `cat` (categorical cross-entropy), `dice` (Dice loss), `hinge` (hinge loss), or `kld` (Kullback-Leibler divergence)
+
+### Model Architecture configs:
+* `FILTERS` : (integer) number of initial filters per convolutional block, doubled every layer
+* `KERNEL` : (integer) the size of the Conv kernel
+* `STRIDE` : (integer) the Conv stride
+* `DROPOUT` : (integer) the fraction of dropout.
+* `DROPOUT_CHANGE_PER_LAYER` : (integer) changes dropout by addition/ subtraction on encoder/decoder layers
+* `DROPOUT_TYPE` : (string) "standard" or "spatial"
+* `USE_DROPOUT_ON_UPSAMPLING` : (bool) if True, dropout is used on upsampling, otherwise it is not
+
+### General configs
+* `ROOT_STRING`: (string) the prefix used when writing data for use with the model e.g., "coastal_5class_",
+* `FILTER_VALUE`: (integer) radius of disk used to apply median filter, if > 1
+* `DOPLOT`: (bool) `true` to make plots
+* `USEMASK`: (bool) `true` if the files use 'mask' instead of 'label' in the folder/filename. if `false`, 'label' is assumed
+* `SET_GPU`: (int; optional) for machines with mutiple GPUs, this sets the GPU to use (note that GPU count begins with 0).
+
+### Learning rate scheduler configs:
+The model training script uses a learning rate scheduler to cycle through a range of learning rates at every training epoch using a prescribed function. Model training can sometimes be sensitive to the specification of these parameters, especially the `MAX_LR`, so be prepared to try a few values if the model is not performing optimally
+
+* `RAMPUP_EPOCHS`: (integer) The number of epochs to increase from `START_LR` to `MAX_LR`
+* `SUSTAIN_EPOCHS`: (float) The number of epochs to remain at `MAX_LR`
+* `EXP_DECAY`: (float) The rate of decay in learning rate from `MAX_LR`
+* `START_LR`: (float) The starting learning rate
+* `MIN_LR`: (float) The minimum learning rate, usually equals `START_LR`, must be < `MAX_LR`
+* `MAX_LR`: (float) The maximum learning rate, must be > `MIN_LR`
+
+
+## Dataset creation and Image augmentation configs:
+This program is structured to carry out augmentation of labeled training/validation datasets. The program `make_dataset.py` first generates a new set of augmented imagery and encodes those data (only) into datasets. The model therefore is trained using the augmented data only; they are split into train and validation subsets. The original imagery is therefore free to be used as a 'hold-out' test set to further evaluate the performance of the model. Augmentation is designed to regularize the model (i.e. prevent it from overfitting) by transforming imagery and label pairs in random ways within limits. Those limits are set using the parameters below.
+
+* `AUG_ROT`: (integer) the maximum amount of random image rotation in degrees, typically <10
+* `AUG_ZOOM`: (float) the maximum amount of random image zoom as a proportion, typically <.2
+* `AUG_WIDTHSHIFT`:  (float) the maximum amount of random horizontal shift, typically <.2
+* `AUG_HEIGHTSHIFT`: (float) the maximum amount of random horizontal shift, typically <.2
+* `AUG_HFLIP`: (bool) `true` to randomly horizontally flip the image
+* `AUG_VFLIP`: (bool) `true` to randomly vertically flip the image  
+* `AUG_LOOPS`: (integer) number of batches to use for augmented imagery generation (>=2)
+* `AUG_COPIES`: (integer) number of augmented datasets to create. Each dataset will contain the same number of samples as in the original image set, typically 2--10
+* `REMAP_CLASSES`: (dict; optional) A dictionary of values in the data and what values you'd like to replace them with, for example `{"0": 0, "1": 0, "2": 0, "3":1, "4":1}` says "recode ones and twos as zeros and threes and fours as ones". Used to reclassify data on the fly without written new files to disk
+
+## Prediction configs:
+* `TESTTIMEAUG`: (bool; optional) Implement Test-Time Augmentation, specifically vertical flip, horizontal flip, and vertical+horizontal flip. These three augmentations (plus the normal orientation prediction) all yield softmax scores for each pixel, which are summed before applying argmax to determine the class for each pixel (i.e., 'soft voting').
