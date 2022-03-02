@@ -1,6 +1,15 @@
 ### <a name="case study"></a>Case Study
 
-We have 114 images and corresponding label images of flooded streets and channels. Our target is to find all water pixels. In our label images, the integer value 2 encodes 'water' and all other values are remapped to 'other'
+We have 114 images and corresponding label images of flooded streets and channels. Imagery is provided by Dr Jenna Brown, USGS MD-DE-DC Water Science Center
+
+Our target is to find all water pixels. In our label images, the integer value 2 encodes 'water' and all other values are remapped to 'other'
+
+Three example overlay images from the data set are shown below depicting flooding at 3 different locations (water is yellow)
+
+![Court_Ave_-_2020-05-28_05 23 13_PM-4_overlay](https://user-images.githubusercontent.com/3596509/156274319-14f1fcd2-e607-447d-92bb-fab5b4a10dae.png)
+![Portallis_East_-_2020-05-28_05 11 46_PM-9_overlay](https://user-images.githubusercontent.com/3596509/156274321-84506e79-9a50-455f-b9c1-e18a1cdcc5cf.png)
+![WestEndRogersMain_-_2020-05-28_05 30 33_PM-11_overlay](https://user-images.githubusercontent.com/3596509/156274323-ec2f5466-ac35-4fd6-b56a-3522726265f3.png)
+
 
 #### Config file
 
