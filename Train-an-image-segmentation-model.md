@@ -54,3 +54,6 @@ Evaluating model ...
 225/225 [==============================] - 26s 117ms/step - loss: 0.1229 - mean_iou: 0.7988 - dice_coef: 0.8771
 loss=0.1229, Mean IOU=0.7988, Mean Dice=0.8771
 ```
+
+
+When evaluating models using metrics, it is important to remember that a supervised approach involves training a network `end-to-end' in a discriminative way that explicitly maps the classes to the image features, and optimized to extract the features that explicitly predict the class. It is fully supervised, to the level where there is no room for ambiguity - every pixel falls into one class or another, despite the obvious continuum that exists between them, and between features that covary with them. Therefore the confidence metric we get is as much a reflection of the model feature extraction and classification process as it is (summarized collectively by its learned parameters or weights) the input data itself. 
