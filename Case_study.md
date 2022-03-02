@@ -202,6 +202,6 @@ Run `python seg_images_in_folder.py`, choose the `holdOutSet` folder, then choos
 
 Some example model outputs are shown below
 
-![](img/Court_Ave - 2020-05-28 05.23.13 PM-10_overlay.png)
+![Court_Ave - 2020-05-28 05 23 13 PM-10_overlay](https://user-images.githubusercontent.com/3596509/156273472-7f4cb426-adfc-450b-b50a-3de723ab19aa.png)
+![Court_Ave - 2020-05-28 05 23 13 PM-18_overlay](https://user-images.githubusercontent.com/3596509/156273477-5dac7a26-ca57-470b-9bc7-be024de951d3.png)
 
-![](img/Court_Ave - 2020-05-28 05.23.13 PM-18_overlay.png)
