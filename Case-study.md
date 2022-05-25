@@ -207,7 +207,7 @@ Mean of mean KLD scores (train subset)=0.109
 
 Next, we evaluate the skill of the model visually on a hold-out sample of 17 images in the `holdOutSet` folder.
 
-Run `python seg_images_in_folder.py`, choose the `holdOutSet` folder, then choose the `fullmodel.h5` model weights in the `weights` folder. It will create model overlay outputs and store them in the folder called `out`
+Run `python seg_images_in_folder.py`, choose the `holdOutSet` folder, then choose the `fullmodel.h5` model weights in the `weights` folder. It will create model overlay outputs and store them in the folder called `out`. When using your own model with `python seg_images_in_folder.py` you may have two `.h5` weight files. The `fullmodel.h5` version is for serving models through Zoo (needs a config file with the same file root). You can use either weights file with `python seg_images_in_folder.py`.
 
 Some example model outputs are shown below
 
