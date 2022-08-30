@@ -5,19 +5,26 @@ Trust us, put it somewhere that is *entirely separate from* the src directory co
 
 A `config` folder will store `*.json` config files, which determine how the dataset is made and the model is trained. The the `images` and `labels` folders contain `jpg` format images and greyscale label images respectively. The `weights` folder holds *.h5 files - the weights and biases for your trained tensorflow model. The `holdOutSet` folder is for `jpg` format images and is optional. The `weights`, `npz4gym`, and `modelOut` directories should be left empty - they will be populated with files by running Gym programs, as explained below.
 
+
 ```{sh}
-/Users/Someone/my_segmentation_Gym_datasets
+/Users/Someone/my_segmentation_gym_datasets
                     │   ├── config
                     │   |    └── *.json
-                    |   ├──images
-                    │   |    └── *.jpg
-                    │   |──labels
-                    │   |    └── *.jpg
-                    |   |──npz4gym
-                    │   |──holdOutSet
-                    │   |    └── *.jpg
-                    │   ├── modelOut
+                    │   ├── capehatteras_data
+                    |   |   ├── fromDoodler
+                    |   |   |     ├──images
+                    |   │   |       └── *.jpg
+                    │   |   |     └──labels
+                    |   │   |       └── *.jpg
+                    |   |   ├──npzForModel
+                    |   │       └── *.npz                    
+                    │   |   └──toPredict
+                    |   │       └── *.jpg
+                    │   └── modelOut
+                    │       └── *.png
                     │   └── weights
+                    │       └── *.h5
+
 ```
 
 A full dataset is available from [here](https://doi.org/10.5281/zenodo.5895128) that is organized in the above way. We suggest downloading and testing Gym with this dataset before attempting to use Gym with your own data.

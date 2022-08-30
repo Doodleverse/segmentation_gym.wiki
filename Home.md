@@ -9,5 +9,6 @@
 
 - Gym works seamlessly with [Doodler](https://github.com/Doodleverse/dash_doodler), a human-in-the loop labeling tool
 
-
 - The number of classes present in the labels does not have a limit, and has the software has successfully been tested with 2 classes (i.e., binary classification) up to 12 classes. 
+
+- We have a paper that describes Gym using an [example dataset](). We also provide a detailed case study on a small demonstration dataset [here](https://github.com/Doodleverse/segmentation_gym/wiki/Case-Study-Demo). New users are STRONGLY RECOMMENDED to first run this test project to gain familiarity with the software and expected data formats, and also to test hardware for model training.

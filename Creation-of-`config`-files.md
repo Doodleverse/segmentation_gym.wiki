@@ -1,6 +1,15 @@
 ## Writing the config file is the hardest and most crucial part of the workflow
 
-Configuration or `config` files are [JSON format](https://en.wikipedia.org/wiki/JSON) and are the place where all relevant parameters are set.
+Configuration or `config` files are [JSON format](https://en.wikipedia.org/wiki/JSON) and are the place where all relevant parameters are set. Mastery of this process is a large part of being able to use Gym. 
+
+There is one `config` file that controls the dataset creation process and the model training process. Therefore it contains a lists (in any order) of parameter:variable pairs that are used by either `make_nd_dataset.py` or `train_model.py`. You must run both scripts in a typical model build; the first prepares the dataset in a very specific way that the second is expecting to use. 
+
+When the model is used in implementation mode, by calling `seg_images_in_folder.py`, the `config` file is used again, this time to prepare the imagery into a format that the trained model expects.
+
+The model consists of the `config` file, the `.h5` weights file, and the code that executes the model. Inside this repository, that code is called `seg_images_in_folder.py` but is just one form of relatively simple implementation of basic trained model or sensemble of trained models. Further implementation. 
+
+Implementation is its own art form. Masters of the Doodleverse carry out their own intuititon over how best to implement a model or models to acheive domain-specific goals on custom imagery. We at Doodleverse HQ will continue to provide case study implementations, both here and in resultant published scholarly works.
+
 
 Sample Config File Name: ``config.json``
 
@@ -42,7 +51,8 @@ Example contents of a config file:
     "AUG_VFLIP": false,
     "AUG_LOOPS": 1,
     "AUG_COPIES": 3,
-    "TESTTIMEAUG": false
+    "TESTTIMEAUG": false,
+    "SET_GPU": "0"  
   }
 ```
 
@@ -78,7 +88,7 @@ Notice the last entry does *NOT* have a comma. It does not matter what order the
 * `FILTER_VALUE`: (integer) radius of disk used to apply median filter, if > 1
 * `DOPLOT`: (bool) `true` to make plots
 * `USEMASK`: (bool) `true` if the files use 'mask' instead of 'label' in the folder/filename. if `false`, 'label' is assumed
-* `SET_GPU`: (int; optional) for machines with mutiple GPUs, this sets the GPU to use (note that GPU count begins with 0).
+* `SET_GPU`: (int) for machines with mutiple GPUs, this sets the GPU to use (note that GPU count begins with 0).
 
 ### Learning rate scheduler configs:
 The model training script uses a learning rate scheduler to cycle through a range of learning rates at every training epoch using a prescribed function. Model training can sometimes be sensitive to the specification of these parameters, especially the `MAX_LR`, so be prepared to try a few values if the model is not performing optimally

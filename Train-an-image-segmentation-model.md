@@ -2,7 +2,7 @@
 This section describes retraining a model using the provided datasets.
 
 :warning: :no_pedestrians:
-*Note*: you require an NVIDIA GPU with >6GB memory to train models from scratch using datasets
+*Note*: you require an NVIDIA GPU with >6GB memory to train models from scratch using a GPU
 
 The following instructions assume you have already run `make_datasets` to create .npz format files that contain all your data for model training and validation. 
 

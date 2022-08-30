@@ -13,7 +13,7 @@ Three example overlay images from the data set are shown below depicting floodin
 
 #### Config file
 
-Here is a configuration file for this project. The config file is almost the whole learning curve when in comes to using Segmentation Gym, so [consult the manual](https://github.com/dbuscombe-usgs/segmentation_zoo/wiki/Creation-of-%60config%60-files#dataset-creation-and-image-augmentation-configs) 
+Here is a configuration file for this project. The config file is almost the whole learning curve when in comes to using Segmentation Gym, so [consult the manual](https://github.com/Doodleverse/segmentation_gym/wiki/Creation-of-%60config%60-files#dataset-creation-and-image-augmentation-configs) 
 
 ```
 {
@@ -71,7 +71,7 @@ Use square 768x768 as model inputs, use a Res-UNet model with a kernel of 9x9, 6
 
 ##### Data inputs and outputs
 
-Model trains with a random batch of 9, 3-band images. Labels are remapped to a binary problem (water/no water) so `NCLASSES` is 1
+Model trains with a random batch of 9, 3-band images. Labels are remapped to a binary problem ('a','b') so `NCLASSES` is 1 (in multiclass problems, with >2 classes, you count the actual number of classes, e.g. 'a','b','c','d' is 4 classes)
 
 ```
     "BATCH_SIZE": 9,
@@ -207,7 +207,7 @@ Mean of mean KLD scores (train subset)=0.109
 
 Next, we evaluate the skill of the model visually on a hold-out sample of 17 images in the `holdOutSet` folder.
 
-Run `python seg_images_in_folder.py`, choose the `holdOutSet` folder, then choose the `fullmodel.h5` model weights in the `weights` folder. It will create model overlay outputs and store them in the folder called `out`. When using your own model with `python seg_images_in_folder.py` you may have two `.h5` weight files. The `fullmodel.h5` version is for serving models through Zoo (needs a config file with the same file root). You can use either weights file with `python seg_images_in_folder.py`.
+Run `python seg_images_in_folder.py`, choose the `holdOutSet` folder, then choose the `fullmodel.h5` model weights in the `weights` folder. It will create model overlay outputs and store them in the folder called `out`. When using your own model with `python seg_images_in_folder.py` you may have two `.h5` weight files. The `fullmodel.h5` version is for serving models through [Zoo](https://github.com/Doodleverse/segmentation_zoo) (needs a config file with the same file root). You can use either weights file with `python seg_images_in_folder.py`.
 
 Some example model outputs are shown below
 
