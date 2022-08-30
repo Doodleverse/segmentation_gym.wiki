@@ -26,7 +26,7 @@ The fully convolutional model framework consists of two parts, the encoder and t
 #### Residual UNet model
 UNet with residual (or lateral/skip connections).
 
-<img src="https://github.com/dbuscombe-usgs/segmentation_zoo/blob/main/unet/res-unet-diagram.png" width=50% height=50%>
+<img src="![res-unet-diagram](https://user-images.githubusercontent.com/3596509/187520722-45129f60-d08e-423b-8304-bf5767fc6ebd.png)" width=50% height=50%>
 
 The difference between our Res Unet and the original UNet is in the use of three residual-convolutional encoding and decoding layers instead of regular six convolutional encoding and decoding layers. Residual or 'skip' connections have been shown in numerous contexts to facilitate information flow, which is why we have halved the number of convolutional layers but can still achieve good accuracy on the segmentation tasks. The skip connections essentially add the outputs of the regular convolutional block (sequence of convolutions and ReLu activations) with the inputs, so the model learns to map feature representations in context to the inputs that created those representations.
 
