@@ -30,7 +30,7 @@ Download this file and unzip to your machine. The folder structure is
 
 An explanation of these files is as follows:
 
-* `config`: this folder contains `config` files, which are detailed [here](https://github.com/Doodleverse/segmentation_gym/wiki/Creation-of-%60config%60-files)
+* `config`: this folder contains `config` files, which are detailed [here](https://github.com/Doodleverse/segmentation_gym/wiki/4_Creation-of-%60config%60-files)
 * `capehatteras_data`: this folder contains the model training data
     * `fromDoodler`: these are the images and labels made (in this case, using Doodler, but please note it is not necessary to only use Doodler to acquire label images)
     * `npzForModel`: these are the npz files made by running the Gym script `make_nd_dataset.py`
