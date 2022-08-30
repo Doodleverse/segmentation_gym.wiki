@@ -27,10 +27,6 @@ A `config` folder will store `*.json` config files, which determine how the data
 
 ```
 
-A full dataset is available from [here](https://doi.org/10.5281/zenodo.5895128) that is organized in the above way. We suggest downloading and testing Gym with this dataset before attempting to use Gym with your own data.
-
-We recommend that you download this dataset, unzip it, and test Gym with it. Once you have confirmed that Gym works with this test data, you can then go on to test Gym with your own data with the confidence that Gym works on your machine. This sample data is also useful as a template for your own data, which must be organized in the same way as the test data.
-
 After datasets have been made, model-ready data files in `npz` format are now populated in the `npz4gym`
 
 ```{sh}
