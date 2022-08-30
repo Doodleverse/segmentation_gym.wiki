@@ -52,7 +52,8 @@ Example contents of a config file:
     "AUG_LOOPS": 1,
     "AUG_COPIES": 3,
     "TESTTIMEAUG": false,
-    "SET_GPU": "0"  
+    "SET_GPU": "0",
+    "do_crf": true  
   }
 ```
 
@@ -83,14 +84,14 @@ Notice the last entry does *NOT* have a comma. It does not matter what order the
 * `DROPOUT_TYPE` : (string) "standard" or "spatial"
 * `USE_DROPOUT_ON_UPSAMPLING` : (bool) if True, dropout is used on upsampling, otherwise it is not
 
-### General configs
+### General configs:
 * `ROOT_STRING`: (string) the prefix used when writing data for use with the model e.g., "coastal_5class_",
 * `FILTER_VALUE`: (integer) radius of disk used to apply median filter, if > 1
 * `DOPLOT`: (bool) `true` to make plots
 * `USEMASK`: (bool) `true` if the files use 'mask' instead of 'label' in the folder/filename. if `false`, 'label' is assumed
-* `SET_GPU`: (int) for machines with mutiple GPUs, this sets the GPU to use (note that GPU count begins with 0).
+* `SET_GPU`: (int) for machines with mutiple GPUs, this sets the GPU to use (note that GPU count begins with 0). Use "-1" to specify use of CPU instead of GPU. Use a comma separated string listing multiple GPUs for multi-GPU training, e.g. '0,1' (2 GPUs) or '0,1,2' (3 GPUs)
 
-### Learning rate scheduler configs:
+### Learning rate scheduler configs  (used in `train_model.py):
 The model training script uses a learning rate scheduler to cycle through a range of learning rates at every training epoch using a prescribed function. Model training can sometimes be sensitive to the specification of these parameters, especially the `MAX_LR`, so be prepared to try a few values if the model is not performing optimally
 
 * `RAMPUP_EPOCHS`: (integer) The number of epochs to increase from `START_LR` to `MAX_LR`
@@ -101,7 +102,7 @@ The model training script uses a learning rate scheduler to cycle through a rang
 * `MAX_LR`: (float) The maximum learning rate, must be > `MIN_LR`
 
 
-### Dataset creation and Image augmentation configs:
+### Dataset creation and Image augmentation configs  (used in `make_nd_dataset.py):
 This program is structured to carry out the augmentation of labeled training/validation datasets. The program `make_dataset.py` first generates a new set of augmented imagery and encodes those data (only) into datasets. The model, therefore, is trained using the augmented data only; they are split into train and validation subsets. The original imagery is, therefore, free to be used as a 'hold-out' test set to further evaluate the performance of the model. Augmentation is designed to regularize the model (i.e. prevent it from overfitting) by transforming imagery and label pairs in random ways within limits. Those limits are set using the parameters below.
 (NOTE: if you want to use non-augmented imagery in Gym, one easy way to do this is to set all augmentations to 0 (`AUG_ROT`, `AUG_ZOOM`,`AUG_WIDTHSHIFT` ,`AUG_HEIGHTSHIFT`, `AUG_HFLIP`, `AUG_VFLIP`) and set `AUG_COPIES` to 1)
 
@@ -115,5 +116,6 @@ This program is structured to carry out the augmentation of labeled training/val
 * `AUG_COPIES`: (integer) number of augmented datasets to create. Each dataset will contain the same number of samples as in the original image set, typically 2--10
 * `REMAP_CLASSES`: (dict; optional) A dictionary of values in the data and what values you'd like to replace them with, for example `{"0": 0, "1": 0, "2": 0, "3":1, "4":1}` says "recode ones and twos as zeros and threes and fours as ones". Used to reclassify data on the fly without writing new files to disk. NOTE: Gym uses padding while making datasets. When you use `"REMAP_CLASSES"`, you must account for this padding in two ways. First, the padding around the imagery is the "0" class. So a four class problem has class 0 through 4 (where 0 is the padding). Second, you must now include padding as one of the classes, so a `"NCLASSES"`, must increase by one to account for padding.
 
-### Prediction configs:
+### Prediction configs (used in `seg_images_in_folder.py):
 * `TESTTIMEAUG`: (bool; optional) Implement Test-Time Augmentation, specifically vertical flip, horizontal flip, and vertical+horizontal flip. These three augmentations (plus the normal orientation prediction) all yield softmax scores for each pixel, which are summed before applying argmax to determine the class for each pixel (i.e., 'soft voting').
+* `do_crf`: (bool; optional) Implement post-processing of predicted label outputs using a fully connected (dense) Conditional Random Field, implemented in the `pydensecrf` library
