@@ -32,7 +32,7 @@ An explanation of these files is as follows:
 
 * `config`: this folder contains `config` files, which are detailed [here](https://github.com/Doodleverse/segmentation_gym/wiki/4_Creation-of-%60config%60-files)
 * `capehatteras_data`: this folder contains the model training data
-    * `fromDoodler`: these are the images and labels made (in this case, using Doodler, but please note it is not necessary to only use Doodler to acquire label images)
+    * `fromDoodler`: these are the images and labels made (in this case, using Doodler, but please note it is not necessary to only use Doodler to acquire labeled images)
     * `npzForModel`: these are the npz files made by running the Gym script `make_nd_dataset.py`
     * `toPredict`: these are sample images that you'd like to segment
 * `modelOut`: this folder contains files to demonstrate model performance. These files are written by `train_model.py` after model training, and consist of some validation sample images with a semi-transparent color overlay depicting the image segmentation.
@@ -384,7 +384,7 @@ Mean of mean Dice scores (train subset)=0.980
 
 The validation and train statistics are very similar (and very slightly inferior) to the `"KERNEL":9,` model version
 
-If you are going to experiment in this way, which is strongly encouraged, you should devise a way to keep track of experiments. The `config` and `weights` folders must share a common parant directory. The `weights` file will adopt the same name as the `config` file uses to create it.
+If you are going to experiment in this way, which is strongly encouraged, you should devise a way to keep track of experiments. The `config` and `weights` folders must share a common parent directory. The `weights` file will adopt the same name as the `config` file used to create it.
 
 Once you have more than one model, you may use `seg_images_in_folder.py` in ensemble mode. When prompted add the second set of weights to the first. The program will construct all models and use them separately to make predictions. Then the predictions (softmax scores) are averaged and argmax is used to determine the label integer.
 
