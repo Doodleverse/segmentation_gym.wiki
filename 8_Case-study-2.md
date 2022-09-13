@@ -1,10 +1,10 @@
 ### <a name="case study"></a>Case Study
 
-We have 114 images and corresponding label images of flooded streets and channels. Imagery is provided by Dr Jenna Brown, USGS MD-DE-DC Water Science Center
+We have 114 images and corresponding label images of flooded streets and channels. Imagery is provided by Dr. Jenna Brown, USGS MD-DE-DC Water Science Center.
 
-Our target is to find all water pixels. In our label images, the integer value 2 encodes 'water' and all other values are remapped to 'other'
+Our target is to find all water pixels. In our label images, the integer value 2 encodes 'water' and all other values are remapped to 'other'.
 
-Three example overlay images from the data set are shown below depicting flooding at 3 different locations (water is yellow)
+Three example overlay images from the data set are shown below depicting flooding at 3 different locations (water is yellow):
 
 ![Court_Ave_-_2020-05-28_05 23 13_PM-4_overlay](https://user-images.githubusercontent.com/3596509/156274319-14f1fcd2-e607-447d-92bb-fab5b4a10dae.png)
 ![Portallis_East_-_2020-05-28_05 11 46_PM-9_overlay](https://user-images.githubusercontent.com/3596509/156274321-84506e79-9a50-455f-b9c1-e18a1cdcc5cf.png)
@@ -13,7 +13,7 @@ Three example overlay images from the data set are shown below depicting floodin
 
 #### Config file
 
-Here is a configuration file for this project. The config file is almost the whole learning curve when in comes to using Segmentation Gym, so [consult the manual](https://github.com/Doodleverse/segmentation_gym/wiki/Creation-of-%60config%60-files#dataset-creation-and-image-augmentation-configs) 
+Here is a configuration file for this project. The config file is almost the whole learning curve when in comes to using Segmentation Gym, so [consult the manual](https://github.com/Doodleverse/segmentation_gym/wiki/Creation-of-%60config%60-files#dataset-creation-and-image-augmentation-configs).
 
 ```
 {
@@ -60,7 +60,7 @@ Let's break the most important decisions just down a little ...
 
 ##### Model architecture and inputs 
 
-Use square 768x768 as model inputs, use a Res-UNet model with a kernel of 9x9, 6 filters in the starting convolutional block
+Use square 768x768 as model inputs, use a Res-UNet model with a kernel of 9x9, 6 filters in the starting convolutional block.
 
 ```
     "TARGET_SIZE": [768,768],
@@ -71,7 +71,7 @@ Use square 768x768 as model inputs, use a Res-UNet model with a kernel of 9x9, 6
 
 ##### Data inputs and outputs
 
-Model trains with a random batch of 9, 3-band images. Labels are remapped to a binary problem ('a','b') so `NCLASSES` is 1 (in multiclass problems, with >2 classes, you count the actual number of classes, e.g. 'a','b','c','d' is 4 classes)
+Model trains with a random batch of 9, 3-band images. Labels are remapped to a binary problem ('a','b') so `NCLASSES` is 1 (in multiclass problems, with >2 classes, you count the actual number of classes, e.g. 'a','b','c','d' is 4 classes).
 
 ```
     "BATCH_SIZE": 9,
@@ -82,7 +82,7 @@ Model trains with a random batch of 9, 3-band images. Labels are remapped to a b
 
 ##### Model training
 
-We will use 50% of the data for validation, a dropout rate of 0.1, and categorical cross-entropy loss
+We will use 50% of the data for validation, a dropout rate of 0.1, and categorical cross-entropy loss.
 
 ```
     "DROPOUT":0.1,
@@ -92,7 +92,7 @@ We will use 50% of the data for validation, a dropout rate of 0.1, and categoric
 
 #### File organization
 
-We organize our files like this, putting `jpg` format images and greyscale label images into the `images` and `labels` folders, respectively. The config file goes in `config`. The `holdOutSet` folder is for `jpg` format images and is optional. The `weights`, `npz4gym`, and `modelOut` directories should be left empty - they will be populated with files by running Gym programs, as explained below.
+We organize our files like this, putting `jpg` format images and greyscale label images into the `images` and `labels` folders, respectively. The config file goes in `config`. The `holdOutSet` folder is for `jpg` format images and is optional. The `weights`, `npzForModel`, and `modelOut` directories should be left empty - they will be populated with files by running Gym programs, as explained below.
 
 ```{sh}
 /Users/Someone/my_segmentation_Gym_datasets
@@ -102,7 +102,7 @@ We organize our files like this, putting `jpg` format images and greyscale label
                     │   |    └── *.jpg
                     │   |──labels
                     │   |    └── *.jpg
-                    |   |──npz4gym
+                    |   |──npzForModel
                     │   |──holdOutSet
                     │   |    └── *.jpg
                     │   ├── modelOut
@@ -112,9 +112,9 @@ We organize our files like this, putting `jpg` format images and greyscale label
 
 #### Dataset creation
 
-When we run `python make_nd_dataset.py`. First, choose a directory to store the output files. In this example, this is the folder we created called `npz4gym`. Next, choose the `config` file, then the directory of labels, then the images. Finally, you will be asked for  
+When we run `python make_nd_dataset.py`. First, choose a directory to store the output files. In this example, this is the folder we created called `npzForModel`. Next, choose the `config` file, then the directory of labels, then the images. Finally, you will be asked for  
 
-After datasets have been made, model-ready data files in `npz` format are now populated in the `npz4gym`
+After datasets have been made, model-ready data files in `npz` format are now populated in the `npzForModel`.
 
 ```{sh}
 /Users/Someone/my_segmentation_Gym_datasets
@@ -124,7 +124,7 @@ After datasets have been made, model-ready data files in `npz` format are now po
                     │   |    └── *.jpg
                     │   |──labels
                     │   |    └── *.jpg
-                    |   |──npz4gym
+                    |   |──npzForModel
                     │   |    └── *.npz
                     │   |──holdOutSet
                     │   |    └── *.jpg
@@ -154,7 +154,7 @@ Epoch 00003: LearningRateScheduler reducing learning rate to 1.0090000000000002e
 57/57 [==============================] - 59s 1s/step - loss: 0.4529 - mean_iou: 0.6680 - dice_coef: 0.7054 - val_loss: 1.0879 - val_mean_iou: 0.5656 - val_dice_coef: 0.6186
 ```
 
-The last three epochs
+The last three epochs:
 
 ```
 Epoch 00038: LearningRateScheduler reducing learning rate to 1.676050451796691e-05.
@@ -169,7 +169,7 @@ Epoch 00040: LearningRateScheduler reducing learning rate to 1.35950086595532e-0
 57/57 [==============================] - 60s 1s/step - loss: 0.0438 - mean_iou: 0.9637 - dice_coef: 0.9739 - val_loss: 0.1565 - val_mean_iou: 0.8827 - val_dice_coef: 0.9337
 ```
 
-After model training, the `weights` folder is populated with model files and `modelOut` contains example model predictions, model training curves, and other handy figures in png format
+After model training, the `weights` folder is populated with model files and `modelOut` contains example model predictions, model training curves, and other handy figures in png format.
 
 ```{sh}
 /Users/Someone/my_segmentation_Gym_datasets
@@ -179,7 +179,7 @@ After model training, the `weights` folder is populated with model files and `mo
                     │   |    └── *.jpg
                     │   |──labels
                     │   |    └── *.jpg
-                    |   |──npz4gym
+                    |   |──npzForModel
                     │   |    └── *.npz
                     │   |──holdOutSet
                     │   |    └── *.jpg
@@ -209,7 +209,7 @@ Next, we evaluate the skill of the model visually on a hold-out sample of 17 ima
 
 Run `python seg_images_in_folder.py`, choose the `holdOutSet` folder, then choose the `fullmodel.h5` model weights in the `weights` folder. It will create model overlay outputs and store them in the folder called `out`. When using your own model with `python seg_images_in_folder.py` you may have two `.h5` weight files. The `fullmodel.h5` version is for serving models through [Zoo](https://github.com/Doodleverse/segmentation_zoo) (needs a config file with the same file root). You can use either weights file with `python seg_images_in_folder.py`.
 
-Some example model outputs are shown below
+Some example model outputs are shown below:
 
 ![Court_Ave - 2020-05-28 05 23 13 PM-10_overlay](https://user-images.githubusercontent.com/3596509/156273472-7f4cb426-adfc-450b-b50a-3de723ab19aa.png)
 ![Court_Ave - 2020-05-28 05 23 13 PM-18_overlay](https://user-images.githubusercontent.com/3596509/156273477-5dac7a26-ca57-470b-9bc7-be024de951d3.png)
