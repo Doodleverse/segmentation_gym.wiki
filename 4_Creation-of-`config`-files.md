@@ -2,6 +2,8 @@
 
 Configuration or `config` files are [JSON format](https://en.wikipedia.org/wiki/JSON) and are the place where all relevant parameters are set. Mastery of this process is a large part of being able to use Gym. 
 
+It is critical that you retain your `config` file - it is the key to being able to fully reconstruct a model and for future operators to understand the choices that were made in the training and model construction process.
+
 There is one `config` file that controls the dataset creation process and the model training process. Therefore it contains a lists (in any order) of parameter:variable pairs that are used by either `make_nd_dataset.py` or `train_model.py`. You must run both scripts in a typical model build; the first prepares the dataset in a very specific way that the second is expecting to use. 
 
 When the model is used in implementation mode, by calling `seg_images_in_folder.py`, the `config` file is used again, this time to prepare the imagery into a format that the trained model expects.
