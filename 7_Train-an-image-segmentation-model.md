@@ -4,7 +4,7 @@ This section describes retraining a model using the provided datasets.
 :warning: :no_pedestrians:
 *Note*: you require an NVIDIA GPU with >6GB memory to train models from scratch using a GPU
 
-The following instructions assume you have already run `make_datasets` to create .npz format files that contain all your data for model training and validation. 
+The following instructions assume you have already run `make_nd_datasets.py` to create .npz format files that contain all your data for model training and validation. 
 
 
 1. Make sure you have the dataset and the config file, which may be in a folder like `/Users/Someone/my_segmentation_zoo_datasets` in the appropriate directories.
@@ -20,7 +20,7 @@ You will be prompted via a GUI to provide the `config` file, images, and labels.
 Then the model will begin training. You will see output similar to ...
 
 ```
-reating and compiling model ...
+Creating and compiling model ...
 .....................................
 Training model ...
 
@@ -56,4 +56,4 @@ loss=0.1229, Mean IOU=0.7988, Mean Dice=0.8771
 ```
 
 
-When evaluating models using metrics, it is important to remember that a supervised approach involves training a network `end-to-end' in a discriminative way that explicitly maps the classes to the image features, and optimized to extract the features that explicitly predict the class. It is fully supervised, to the level where there is no room for ambiguity - every pixel falls into one class or another, despite the obvious continuum that exists between them, and between features that covary with them. Therefore the confidence metric we get is as much a reflection of the model feature extraction and classification process as it is (summarized collectively by its learned parameters or weights) the input data itself. 
+When evaluating models using metrics, it is important to remember that a supervised approach involves training a network `end-to-end` in a discriminative way that explicitly maps the classes to the image features, and optimized to extract the features that explicitly predict the class. It is fully supervised, to the level where there is no room for ambiguity - every pixel falls into one class or another, despite the obvious continuum that exists between them, and between features that covary with them. Therefore the confidence metric we get is as much a reflection of the model feature extraction and classification process as it is (summarized collectively by its learned parameters or weights) the input data itself. 
