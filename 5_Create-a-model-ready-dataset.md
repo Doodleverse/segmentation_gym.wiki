@@ -2,7 +2,7 @@ Here at Doodleverse HQ we advocate training models on the augmented data encoded
 
 ## How this works
 
-Run `make_dataset.py`
+Run `python make_nd_dataset.py`.
 
 1. You will be asked to navigate to and select your [config file](https://github.com/Doodleverse/segmentation_gym/wiki/4_Creation-of-%60config%60-files)
 
