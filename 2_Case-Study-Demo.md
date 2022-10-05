@@ -38,8 +38,27 @@ An explanation of these files is as follows:
 * `modelOut`: this folder contains files to demonstrate model performance. These files are written by `train_model.py` after model training, and consist of some validation sample images with a semi-transparent color overlay depicting the image segmentation.
 * `weights`: this folder contains model weight files in h5 format. These files are written by `train_model.py` during model training.
 
+When preparing your own data for Gym model training, you should closely follow the above folder structure. Your top level folder (in this case, `my_segmentation_gym_datasets`) should be named something relevant to your project. Likewise, your specific data (in this case, `capehatteras_data`) would have a different name. The folder names `fromDoodler`, `npzForModel`, and `toPredict` may optionally be named something else. However, you MUST have a folder named `config` and another named `weights`, and finally another called `modelOut` under your top-level directory. For each `.h5` weights file, the program expects a `.json` config file with the same root name.
+
+The folder `npzForModel` is populated with `.npz` format files, when you run the `make_nd_datasets.py` script. The subfolders, named `aug_sample` and `noaug_sample`, are also created by the `make_nd_datasets.py` script. The folders `weights` and `modelOut` are populated with files when you run the `do_train.py` script. The folder `toPredict` are some test images that you'd like to use with the trained model. Ideally, those images are an independent set of images, distinct from the train and validation subsets. Within that folder, a subfolder called `out` is created by the `seg_images_in_folder.py` or `batch_seg_images_in_folders.py` script.
+
+So, in summary, when you start a new project, you have some folders that you populate with files, and others that get populated by Gym. Those you populate are
+
+1. `config`
+2. `fromDoodler\images`
+3. `fromDoodler\labels`
+4. `toPredict`
+
+The following you create and the program populates:
+
+1. `npz4model`
+2. `weights`
+3. `modelOut`
 
 ### Test a model
+
+You need an activated `gym` conda environment. Please refer to [these instructions](https://github.com/Doodleverse/segmentation_gym#%EF%B8%8F-installation). CPU users should check if "SET_GPU": "-1" is in the config file for the model that they want to test. Users with a single NVIDIA GPU card should make sure that "SET_GPU": "0" is specified in the config file. Advanced users with multiple GPUs should specify which GPUs to use as a comma separated list, e.g. "SET_GPU": "0,1" or "SET_GPU": "0,1,2"
+
 From your `segmentation_gym` root folder, e.g. `/Users/Someone/github_clones/segmentation_gym`, in an activated `gym` conda environment, run
 
 ```{sh}
@@ -47,7 +66,7 @@ python seg_images_in_folder.py
 ```
 First, you will be prompted to select the location of the images you wish to apply the model to, e.g. `/Users/Someone/my_segmentation_gym_datasets/capehatteras_data/toPredict`
 
-Next, you will be asked to select the weights file, e.g. `/Users/Someone/my_segmentation_gym_datasets/weights/hatteras_l8_resunet.h5`. It is set up for ensemble modeling, where your ensemble of models would differ based on config settings. When you are prompted to add more weights files, say 'No'. It will just load and use one model 
+Next, you will be asked to select the weights file, e.g. `/Users/Someone/my_segmentation_gym_datasets/weights/hatteras_l8_resunet.h5`. Each weights file in h5 format represents a single model. It is set up for ensemble modeling, where your ensemble of models would differ based on config settings. When you are prompted to add more weights files, say 'No'. It will just load and use one model 
 
 The output printed to screen should look similar to this (if using GPU):
 
@@ -104,7 +123,11 @@ Step 2: from your `segmentation_gym` root folder, e.g. `/Users/Someone/github_cl
 * Select a folder of images in jpeg format e.g. `/Users/Someone/my_segmentation_gym_datasets/capehatteras_data/fromDoodler/images`
 * Finally, you will be asked, `More directories of images?` Select 'No'
 
-It will create new files inside your output folder, e.g. `/Users/Someone/model_from_scratch_test`; `npz` format files contain all the `aug` and `noaug` image:label pairs. A subset of augmented and non-augmented image-label overlays are created inside `aug_sample` and `noaug_sample` folders, respectively.
+In the above, if there is a nested `images` folder containing jpeg images inside the `labels` and `images` folders. In that case, you choose the top-level directory, i.e. `/Users/Someone/my_segmentation_gym_datasets/capehatteras_data/fromDoodler/labels/` and `/Users/Someone/my_segmentation_gym_datasets/capehatteras_data/fromDoodler/images/`.
+
+`make_nd_dataset.py` will create new files inside your output folder, e.g. `/Users/Someone/model_from_scratch_test`; `npz` format files contain all the `aug` and `noaug` image:label pairs. A subset of augmented and non-augmented image-label overlays are created inside `aug_sample` and `noaug_sample` folders, respectively.
+
+If you wish to open the npz files to examine their contents, you can do so with an archive manager such as 7zip on Windows, or whatever you would typically use to open zipped or tarball folders. However, the arrays inside are not human readable.
 
 Step 3: run `python train_model.py`.
 * It will first prompt you to select the output directory where model training files were written to, e.g. `/Users/Someone/model_from_scratch_test`. 
@@ -340,11 +363,11 @@ Mean of mean Dice scores (train subset)=0.984
 
 Model training results in the following new files inside your `weights` directory e.g. `/Users/Someone/my_segmentation_gym_datasets/weights/`
 
-* `hatteras_l8_resunet.h5`: this is
-* `hatteras_l8_resunet_fullmodel.h5`: this is
-* `hatteras_l8_resunet_model_history.npz`: this is
-* `hatteras_l8_resunet_train_files.txt`: this is
-* `hatteras_l8_resunet_val_files.txt`: this is
+* `hatteras_l8_resunet.h5`: this is a model weights file that is the result of running the `do_train.py` script
+* `hatteras_l8_resunet_fullmodel.h5`: this is a model + weights file for subsequent use for prediction. This is a more portable version and what you give you other people to use
+* `hatteras_l8_resunet_model_history.npz`: this is an archive containing arrays of losses and metrics per model training epoch. You may load these in and plot them using your own script
+* `hatteras_l8_resunet_train_files.txt`: this is a list of files used for model training
+* `hatteras_l8_resunet_val_files.txt`: this is a list of files used for model validation
 
 In addition, new files are created inside your `modelOut` directory e.g. `/Users/Someone/my_segmentation_gym_datasets/modelOut/`. These png format files show sample images with a semi-transparent color overlay depicting the image segmentation.
 

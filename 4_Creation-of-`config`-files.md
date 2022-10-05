@@ -8,10 +8,7 @@ There is one `config` file that controls the dataset creation process and the mo
 
 When the model is used in implementation mode, by calling `seg_images_in_folder.py`, the `config` file is used again, this time to prepare the imagery into a format that the trained model expects.
 
-The model consists of the `config` file, the `.h5` weights file, and the code that executes the model. Inside this repository, that code is called `seg_images_in_folder.py` but is just one form of relatively simple implementation of basic trained model or sensemble of trained models. Further implementation. 
-
-Implementation is its own art form. Masters of the Doodleverse carry out their own intuititon over how best to implement a model or models to acheive domain-specific goals on custom imagery. We at Doodleverse HQ will continue to provide case study implementations, both here and in resultant published scholarly works.
-
+The model consists of the `config` file, the `.h5` weights file, and the code that executes the model. Inside this repository, that code is called `seg_images_in_folder.py` but is just one form of relatively simple implementation of basic trained model or ensemble of trained models. Some implementation choices are provided, such as test-time augmentation (or not), adaptive thresholding versus simple thresholding, and post-processing with a conditional random field (CRF) model. Further implementation options may be added in the future. However, implementation is often related to domain or task-specific outcomes and is therefore left to the user to find the best implementation choices for their task. Implementation choices should be evaluated on a hold-out or test set, that is different from the train and validation sets and ideally encompasses wider variability of imagery. In short, implementation is its own art form. Masters of the Doodleverse carry out their own intuititon over how best to implement a model or models to acheive domain-specific goals on custom imagery. We at Doodleverse HQ will continue to provide case study implementations, both here and in resultant published scholarly works.
 
 Sample Config File Name: ``config.json``
 
@@ -31,6 +28,7 @@ Example contents of a config file:
     "FILTERS":8,
     "KERNEL":7,
     "STRIDE":1,
+    "LOSS": "dice",
     "DROPOUT":0.1,
     "DROPOUT_CHANGE_PER_LAYER":0.0,
     "DROPOUT_TYPE":"standard",
@@ -55,7 +53,8 @@ Example contents of a config file:
     "AUG_COPIES": 3,
     "TESTTIMEAUG": false,
     "SET_GPU": "0",
-    "do_crf": true  
+    "do_crf": true,
+    "SET_PCI_BUS_ID": true
   }
 ```
 

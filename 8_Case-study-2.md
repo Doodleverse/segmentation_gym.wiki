@@ -112,7 +112,7 @@ We organize our files like this, putting `jpg` format images and greyscale label
 
 #### Dataset creation
 
-When we run `python make_nd_dataset.py`. First, choose a directory to store the output files. In this example, this is the folder we created called `npzForModel`. Next, choose the `config` file, then the directory of labels, then the images. Finally, you will be asked for  
+When we run `python make_nd_dataset.py`. First, choose a directory to store the output files. In this example, this is the folder we created called `npzForModel`. Next, choose the `config` file, then the directory of labels, then the images. 
 
 After datasets have been made, model-ready data files in `npz` format are now populated in the `npzForModel`.
 
