@@ -11,4 +11,4 @@
 
 - The number of classes present in the labels does not have a limit, and has the software has successfully been tested with 2 classes (i.e., binary classification) up to 12 classes. 
 
-- We have a paper that describes Gym using an [example dataset](https://github.com/Doodleverse/segmentation_gym/releases/tag/v0.0.4-testdata). We also provide a detailed case study on a small demonstration dataset [here](https://github.com/Doodleverse/segmentation_gym/wiki/2_Case-Study-Demo). New users are STRONGLY RECOMMENDED to first run this test project to gain familiarity with the software and expected data formats, and also to test hardware for model training.
+- We have a paper that describes Gym using an [example dataset](https://zenodo.org/record/7232051#.Y1HDKnbMIuU). We also provide a detailed case study on a small demonstration dataset [here](https://github.com/Doodleverse/segmentation_gym/wiki/2_Case-Study-Demo). New users are STRONGLY RECOMMENDED to first run this test project to gain familiarity with the software and expected data formats, and also to test hardware for model training.
