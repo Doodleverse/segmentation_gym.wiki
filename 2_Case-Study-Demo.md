@@ -2,7 +2,7 @@
 
 New users should first run this test project to gain familiarity with the software and expected data formats, and also to test hardware for model training.
 
-We have 43 images and corresponding label images of Cape Hatteras National Seashore. Imagery is obtained from [this github release (click here to download)](https://github.com/Doodleverse/segmentation_gym/releases/download/v0.0.4-testdata/my_segmentation_gym_datasets.zip) and consists of satellite images and associated labels made using Doodler. The imagery dataset consists of a time-series of Landsat-8 visible-spectrum (RGB) images of Cape Hatteras National Seashore, courtesy of the U.S. Geological Survey. Imagery spans the period February 2015 to September 2021.
+We have 43 images and corresponding label images of Cape Hatteras National Seashore. Imagery is obtained from [this github release (click here to download)](https://zenodo.org/record/7232051#.Y1HDKnbMIuU) and consists of satellite images and associated labels made using Doodler. The imagery dataset consists of a time-series of Landsat-8 visible-spectrum (RGB) images of Cape Hatteras National Seashore, courtesy of the U.S. Geological Survey. Imagery spans the period February 2015 to September 2021.
 
 We recommend that you download this dataset, unzip it, and test Gym with it. Once you have confirmed that Gym works with this test data, you can then go on to test Gym with your own data with the confidence that Gym works on your machine. This sample data is also useful as a template for your own data, which must be organized in the same way as the test data. The folder structure is
 
