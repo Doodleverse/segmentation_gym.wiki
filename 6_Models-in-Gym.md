@@ -1,11 +1,11 @@
 
-### <a name="model"></a>Models
+## <a name="model"></a>Models
 
 There are currently 5 models currently included in Gym: a 2 UNets, 2 Residual UNets, and the Satellite UNet.
 
 There are two options with the Unet architecture in this repository: a simple version and a highly configurable version... *more detail coming soon*
 
-#### The UNet family of models
+### The UNet family of models
 
 A UNet today generally refers to a family of models identified by the following characteristics: a) fully convolutional (no fully connected layers); b) four convolutional ‘blocks’ consisting of convolutional layers and Batch Normalization layers connected by ReLu activations, then optionally, Dropout layers; c) symmetrical U shape (hence the `U' in the name) with skip connections. Specific UNet implementations often differ in a) number of filters, b) stride length (i.e. feature extraction specifics), c) use of (and type of) dropout. 
 
@@ -15,7 +15,7 @@ The use of image augmentation and Batch Normalization layers already impose mode
 
 The UNet framework consists of two parts, the encoder and the decoder. The encoder receives the input image and applies a series of convolutional and batch normalization layers, and optionally Dropout layers, followed by pooling layers that reduce the spatial size and condense features. Four banks of convolutional filters each use filters that double in size to the previous, thereby progressively downsampling the inputs as features are extracted through pooling. The last set of features (or so-called bottleneck) is a very low-dimensional feature representation of the input imagery. The decoder upsamples the bottleneck into a label image progressively using convolutional filters, each using filters half in size to the previous, thereby progressively upsampling the inputs as features are extracted through transpose convolutions and concatenation. The sets of features from each of the four levels in the encoder-decoder structure are concatenated, which allows learning different features at different levels and leads to spatially well-resolved outputs. The final classification layer maps the output of the previous layer to a single 2D output based on a sigmoid activation function.
 
-#### UNet model
+#### 1. UNet model
 
 The [UNet model](https://lmb.informatik.uni-freiburg.de/people/ronneber/u-net/) is a fully convolutional neural network that is used for binary segmentation i.e foreground and background pixel-wise classification. It is easily adapted to multiclass segmentation workflows by representing each class as a binary mask, creating a stack of binary masks for each potential class (so-called one-hot encoded label data). A UNet is symmetrical (hence the U in the name) and uses concatenation instead of addition to merge feature maps.
 
@@ -23,16 +23,20 @@ The fully convolutional model framework consists of two parts, the encoder and t
 
 
 
-#### Residual UNet model
+#### 2. Residual UNet model
 UNet with residual (or lateral/skip connections).
 
 <img src="![res-unet-diagram](https://user-images.githubusercontent.com/3596509/187520722-45129f60-d08e-423b-8304-bf5767fc6ebd.png)" width=50% height=50%>
 
 The difference between our Res Unet and the original UNet is in the use of three residual-convolutional encoding and decoding layers instead of regular six convolutional encoding and decoding layers. Residual or 'skip' connections have been shown in numerous contexts to facilitate information flow, which is why we have halved the number of convolutional layers but can still achieve good accuracy on the segmentation tasks. The skip connections essentially add the outputs of the regular convolutional block (sequence of convolutions and ReLu activations) with the inputs, so the model learns to map feature representations in context to the inputs that created those representations.
 
-There are two options with the Res-Unet architecture in this repository: a simple version and a highly configurable version... *more detail coming soon*
+There are two options with the Res-Unet architecture in this repository: a simple version and a highly configurable version.
 
-#### <a name="satunet"></a>Satellite UNet model
+#### 3. Satellite UNet model
 
-[Satellite Unet](https://deepsense.ai/deep-learning-for-satellite-imagery-via-image-segmentation/)
-*More info on the Gym implementation is coming soon*
+The model was proposed in [this kaggle competition](https://deepsense.ai/deep-learning-for-satellite-imagery-via-image-segmentation/) but to our knowledge has not been used in the scientific literature. It implements an interesting idea that is worthy of further exploratiion, hence its inclusion in the corpus of models provided by Gym. A typical UNet architecture involves increasing the number of feature maps (channels) with each max pooling operation. However the 'satellite unet' uses a constant number of feature maps throughout the network. According to the architecture's author, [Arkadiusz Nowaczynski](https://deepsense.ai/author/arkadiusz-nowaczynski/):
+
+> This choice was motivated by two observations. Firstly, we can allow the network to lose some information after the downsampling layer because the model has access to low level features in the upsampling path. Secondly, in satellite images there is no concept of depth or high-level 3D objects to understand, so a large number of feature maps in higher layers may not be critical for good performance.
+We developed separate models for each class, because it was easier to fine tune them individually for better performance and to overcome imbalanced data problems.
+
+
