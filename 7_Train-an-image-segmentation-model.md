@@ -1,9 +1,19 @@
 
 This section describes retraining a model using the provided datasets.
 
+### Usage notes
 :warning: :no_pedestrians:
 *Note*: you require an NVIDIA GPU with >6GB memory to train models from scratch using a GPU
 
+:warning: :no_pedestrians:
+*Also Note*: by default, mixed precision is used for training models. We have noticed that this allows for larger `BATCH_SIZE` than you would otherwise be able to use for a given GPU, and also slightly speeds up model convergence times. If this presents problems, or you wish to train models with full floating point precision, comment out the following lines in `do_train.py`
+
+```
+from tensorflow.keras import mixed_precision
+mixed_precision.set_global_policy('mixed_float16')
+```
+
+### Instructions
 The following instructions assume you have already run `make_nd_datasets.py` to create .npz format files that contain all your data for model training and validation. 
 
 
