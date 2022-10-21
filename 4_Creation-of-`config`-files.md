@@ -53,8 +53,12 @@ Example contents of a config file:
     "AUG_COPIES": 3,
     "TESTTIMEAUG": false,
     "SET_GPU": "0",
-    "do_crf": true,
+    "DO_CRF": true,
     "SET_PCI_BUS_ID": true
+    "TESTTIMEAUG": true,
+    "WRITE_MODELMETADATA": true,
+    "OTSU_THRESHOLD": true,
+    "REMAP_CLASSES": {"0": 0, "1": 0, "2": 0, "3":1, "4":0, "5":0, "6":0,"7":0,"8":0, "9":0}
   }
 ```
 
@@ -91,6 +95,7 @@ Notice the last entry does *NOT* have a comma. It does not matter what order the
 * `DOPLOT`: (bool) `true` to make plots
 * `USEMASK`: (bool) `true` if the files use 'mask' instead of 'label' in the folder/filename. if `false`, 'label' is assumed
 * `SET_GPU`: (int) for machines with mutiple GPUs, this sets the GPU to use (note that GPU count begins with 0). Use "-1" to specify use of CPU instead of GPU. Use a comma separated string listing multiple GPUs for multi-GPU training, e.g. '0,1' (2 GPUs) or '0,1,2' (3 GPUs)
+* `SET_PCI_BUS_ID`: (bool) `true` to reorder the GPUs listed by keras to the same order as the PCI slots on the motherboard. Defaults to `true` which should be fine for most users. Use `false` to troubleshoot GPUs
 
 ### Learning rate scheduler configs  (used in `train_model.py):
 The model training script uses a learning rate scheduler to cycle through a range of learning rates at every training epoch using a prescribed function. Model training can sometimes be sensitive to the specification of these parameters, especially the `MAX_LR`, so be prepared to try a few values if the model is not performing optimally
@@ -118,5 +123,7 @@ This program is structured to carry out the augmentation of labeled training/val
 * `REMAP_CLASSES`: (dict; optional) A dictionary of values in the data and what values you'd like to replace them with, for example `{"0": 0, "1": 0, "2": 0, "3":1, "4":1}` says "recode ones and twos as zeros and threes and fours as ones". Used to reclassify data on the fly without writing new files to disk. NOTE: Gym uses padding while making datasets. When you use `"REMAP_CLASSES"`, you must account for this padding in two ways. First, the padding around the imagery is the "0" class. So a four class problem has class 0 through 4 (where 0 is the padding). Second, you must now include padding as one of the classes, so a `"NCLASSES"`, must increase by one to account for padding.
 
 ### Prediction configs (used in `seg_images_in_folder.py):
-* `TESTTIMEAUG`: (bool; optional) Implement Test-Time Augmentation, specifically vertical flip, horizontal flip, and vertical+horizontal flip. These three augmentations (plus the normal orientation prediction) all yield softmax scores for each pixel, which are summed before applying argmax to determine the class for each pixel (i.e., 'soft voting').
-* `do_crf`: (bool; optional) Implement post-processing of predicted label outputs using a fully connected (dense) Conditional Random Field, implemented in the `pydensecrf` library
+* `TESTTIMEAUG`: (bool; optional) when `true`, implement Test-Time Augmentation, specifically vertical flip, horizontal flip, and vertical+horizontal flip. These three augmentations (plus the normal orientation prediction) all yield softmax scores for each pixel, which are summed before applying argmax to determine the class for each pixel (i.e., 'soft voting').
+* `DO_CRF`: (bool; optional) when `true`, implement post-processing of predicted label outputs using a fully connected (dense) Conditional Random Field, implemented in the `pydensecrf` library
+* `WRITE_MODELMETADATA`: (bool; optional) when `true`, one npz file will be created per image prediction, containing metadata concerning how the model was implemented
+* `OTSU_THRESHOLD`: (bool; optional) when `true`, and when NCLASSES=2 (only), uses per-image Otsu threshold method on the softmax scores to create the binary label, instead of the default decision boundary of 0.5
