@@ -8,7 +8,7 @@ There is one `config` file that controls the dataset creation process and the mo
 
 When the model is used in implementation mode, by calling `seg_images_in_folder.py`, the `config` file is used again, this time to prepare the imagery into a format that the trained model expects.
 
-The model consists of the `config` file, the `.h5` weights file, and the code that executes the model. Inside this repository, that code is called `seg_images_in_folder.py` but is just one form of relatively simple implementation of basic trained model or ensemble of trained models. Some implementation choices are provided, such as test-time augmentation (or not), adaptive thresholding versus simple thresholding, and post-processing with a conditional random field (CRF) model. Further implementation options may be added in the future. However, implementation is often related to domain or task-specific outcomes and is therefore left to the user to find the best implementation choices for their task. Implementation choices should be evaluated on a hold-out or test set, that is different from the train and validation sets and ideally encompasses wider variability of imagery. In short, implementation is its own art form. Masters of the Doodleverse carry out their own intuititon over how best to implement a model or models to acheive domain-specific goals on custom imagery. We at Doodleverse HQ will continue to provide case study implementations, both here and in resultant published scholarly works.
+The model consists of the `config` file, the `.h5` weights file, and the code that executes the model. Inside this repository, that code is called `seg_images_in_folder.py` but is just one form of relatively simple implementation of basic trained model or ensemble of trained models. Some implementation choices are provided, such as test-time augmentation (or not), adaptive thresholding versus simple thresholding. Further implementation options may be added in the future. However, implementation is often related to domain or task-specific outcomes and is therefore left to the user to find the best implementation choices for their task. Implementation choices should be evaluated on a hold-out or test set, that is different from the train and validation sets and ideally encompasses wider variability of imagery. In short, implementation is its own art form. Masters of the Doodleverse carry out their own intuititon over how best to implement a model or models to acheive domain-specific goals on custom imagery. We at Doodleverse HQ will continue to provide case study implementations, both here and in resultant published scholarly works.
 
 Sample Config File Name: ``config.json``
 
@@ -53,11 +53,11 @@ Example contents of a config file:
     "AUG_COPIES": 3,
     "TESTTIMEAUG": false,
     "SET_GPU": "0",
-    "DO_CRF": true,
     "SET_PCI_BUS_ID": true
     "TESTTIMEAUG": true,
     "WRITE_MODELMETADATA": true,
     "OTSU_THRESHOLD": true,
+    "INITIAL_EPOCH": 0,
     "REMAP_CLASSES": {"0": 0, "1": 0, "2": 0, "3":1, "4":0, "5":0, "6":0,"7":0,"8":0, "9":0}
   }
 ```
@@ -67,7 +67,7 @@ Notice the last entry does *NOT* have a comma. It does not matter what order the
 
 ### Model Description configs:
 * `TARGET_SIZE`: list of integer image dimensions to write to the dataset and use to build and use models. This doesn't have to be the sample image dimension (it would typically be significantly smaller due to memory constraints) but it should ideally have the same aspect ratio. The target size must be compatible with the cardinality of the model. Use a `TARGET_SIZE` that makes sense for your problem, that conforms roughly with the dimensions of the imagery and labels you have for model training, and that fits in available GPU memory. You might be very surprised at the accuracy and utility of models trained with significantly downsized imagery.
-* `MODEL` : (string) specify which model you want to use, options are "unet","resunet", "simple_unet", "simple_resunet", and "satunet".
+* `MODEL` : (string) specify which model you want to use, options are "unet","resunet", "simple_unet", "simple_resunet", "segformer", and "satunet".
 * `NCLASSES`: (integer) number of classes (1 = binary e.g water/no water). For multiclass segmentations, enumerate the number of classes not including a null class. For example, for 4 classes, use `NCLASSES`=4
 * `BATCH_SIZE`: (integer) number of images to use in a batch. Typically better to use larger batch sizes but also uses more memory
 * `N_DATA_BANDS`: (integer) number of input image bands. Typically 3 (for an RGB image, for example) or 4 (e.g. near-IR or DEM, or other relevant raster info you have at coincident resolution and coverage). Currently cannot be more than 4.
@@ -79,6 +79,8 @@ Notice the last entry does *NOT* have a comma. It does not matter what order the
 * `MAX_EPOCHS`: (integer) the maximum number of epochs to train the model over. Early stopping should ensure this maximum is never reached
 * `VALIDATION_SPLIT`: (float) the proportion of the dataset to use for validation. The rest will be used for model training. Typically in the range 0.5 -- 0.9 for model training on large datasets
 * `LOSS`: one of `cat` (categorical cross-entropy), `dice` (Dice loss), `hinge` (hinge loss), or `kld` (Kullback-Leibler divergence)
+* `INITIAL_EPOCH`: (integer) the starting epoch of the model run. This is usually (and defaults to) 0. It is >0 when training is interrupted at a known epoch, N. Model training can be restarted from epoch N by specifying `INITIAL_EPOCH`: N
+* `LOSS_WEIGHTS`: (bool or list) Only applied when Dice loss is used. If `true`, loss weights are computed and applied per-class based on the validation dataset. If `false`, no loss weights are computed and applied. Otherwise, `LOSS_WEIGHTS` may be a list of floats or integers that are relative weightings of each class
 
 ### Model Architecture configs:
 * `FILTERS` : (integer) number of initial filters per convolutional block, doubled every layer
@@ -124,6 +126,5 @@ This program is structured to carry out the augmentation of labeled training/val
 
 ### Prediction configs (used in `seg_images_in_folder.py):
 * `TESTTIMEAUG`: (bool; optional) when `true`, implement Test-Time Augmentation, specifically vertical flip, horizontal flip, and vertical+horizontal flip. These three augmentations (plus the normal orientation prediction) all yield softmax scores for each pixel, which are summed before applying argmax to determine the class for each pixel (i.e., 'soft voting').
-* `DO_CRF`: (bool; optional) when `true`, implement post-processing of predicted label outputs using a fully connected (dense) Conditional Random Field, implemented in the `pydensecrf` library
 * `WRITE_MODELMETADATA`: (bool; optional) when `true`, one npz file will be created per image prediction, containing metadata concerning how the model was implemented
 * `OTSU_THRESHOLD`: (bool; optional) when `true`, and when NCLASSES=2 (only), uses per-image Otsu threshold method on the softmax scores to create the binary label, instead of the default decision boundary of 0.5
