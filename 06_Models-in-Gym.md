@@ -1,11 +1,13 @@
 
 ## <a name="model"></a>Models
 
-There are currently 5 models currently included in Gym: a 2 UNets, 2 Residual UNets, and the Satellite UNet.
+### The Transfomer family of models
 
-There are two options with the Unet architecture in this repository: a simple version and a highly configurable version... *more detail coming soon*
+> There is currently 1 model currently included in Gym: the [Segformer](https://keras.io/examples/vision/segformer/), using the smallest pre-trained model, [mit-b0](https://huggingface.co/nvidia/mit-b0). This is for transfer learning tasks based on a non-CNN architecture. This might be especially useful on tasks not well suited to training from scratch with a UNet or Res-UNet. An additional advantage is that it can accept any sized input image shape (within memory constraints)
 
 ### The UNet family of models
+
+> There are currently 5 models currently included in Gym: a 2 UNets, 2 Residual UNets, and the Satellite UNet. There are two options with the Unet architecture in this repository: a simple version and a highly configurable version.
 
 A UNet today generally refers to a family of models identified by the following characteristics: a) fully convolutional (no fully connected layers); b) four convolutional ‘blocks’ consisting of convolutional layers and Batch Normalization layers connected by ReLu activations, then optionally, Dropout layers; c) symmetrical U shape (hence the `U' in the name) with skip connections. Specific UNet implementations often differ in a) number of filters, b) stride length (i.e. feature extraction specifics), c) use of (and type of) dropout. 
 
@@ -20,7 +22,6 @@ The UNet framework consists of two parts, the encoder and the decoder. The encod
 The [UNet model](https://lmb.informatik.uni-freiburg.de/people/ronneber/u-net/) is a fully convolutional neural network that is used for binary segmentation i.e foreground and background pixel-wise classification. It is easily adapted to multiclass segmentation workflows by representing each class as a binary mask, creating a stack of binary masks for each potential class (so-called one-hot encoded label data). A UNet is symmetrical (hence the U in the name) and uses concatenation instead of addition to merge feature maps.
 
 The fully convolutional model framework consists of two parts, the encoder and the decoder. The encoder receives the N x N x M (M=1, 3 or 4 in this implementation) input image and applies a series of convolutional layers and pooling layers to reduce the spatial size and condense features. Six banks of convolutional filters, each using filters that double in size to the previous, thereby progressively downsampling the inputs as features are extracted through pooling. The last set of features (or so-called bottleneck) is a very low-dimensional feature representation of the input imagery. The decoder upsamples the bottleneck into a N x N x 1 label image progressively using six banks of convolutional filters, each using filters half in size to the previous, thereby progressively upsampling the inputs as features are extracted through transpose convolutions and concatenation. A transposed convolution convolves a dilated version of the input tensor, consisting of interleaving zeroed rows and columns between each pair of adjacent rows and columns in the input tensor, in order to upscale the output. The sets of features from each of the six levels in the encoder-decoder structure are concatenated, which allows learning different features at different levels and leads to spatially well-resolved outputs. The final classification layer maps the output of the previous layer to a single 2D output based on a sigmoid activation function.
-
 
 
 #### 2. Residual UNet model
