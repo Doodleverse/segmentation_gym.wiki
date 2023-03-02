@@ -58,6 +58,8 @@ Example contents of a config file:
     "WRITE_MODELMETADATA": true,
     "OTSU_THRESHOLD": true,
     "INITIAL_EPOCH": 0,
+    "CLEAR_MEMORY": true,
+    "LOAD_DATA_WITH_CPU": false
     "REMAP_CLASSES": {"0": 0, "1": 0, "2": 0, "3":1, "4":0, "5":0, "6":0,"7":0,"8":0, "9":0}
   }
 ```
@@ -81,6 +83,8 @@ Notice the last entry does *NOT* have a comma. It does not matter what order the
 * `LOSS`: one of `cat` (categorical cross-entropy), `dice` (Dice loss), `hinge` (hinge loss), or `kld` (Kullback-Leibler divergence)
 * `INITIAL_EPOCH`: (integer) the starting epoch of the model run. This is usually (and defaults to) 0. It is >0 when training is interrupted at a known epoch, N. Model training can be restarted from epoch N by specifying `INITIAL_EPOCH`: N
 * `LOSS_WEIGHTS`: (bool or list) Only applied when Dice loss is used. If `true`, loss weights are computed and applied per-class based on the validation dataset. If `false`, no loss weights are computed and applied. Otherwise, `LOSS_WEIGHTS` may be a list of floats or integers that are relative weightings of each class
+* `CLEAR_MEMORY`: (bool) If true, will clear the keras session and carry out garbage collection at the end of each training epoch. This is for memory leaks that have occurred on large datasets
+* `LOAD_DATA_WITH_CPU`: (bool) If true, will use the CPU to do the tf.data pipeline, which may also help memory leaks or other memory issues
 
 ### Model Architecture configs:
 * `FILTERS` : (integer) number of initial filters per convolutional block, doubled every layer
