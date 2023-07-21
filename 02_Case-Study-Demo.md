@@ -2,7 +2,7 @@
 
 New users should first run this test project to gain familiarity with the software and expected data formats, and also to test hardware for model training.
 
-We have 43 images and corresponding label images of Cape Hatteras National Seashore. Imagery is obtained from [this Zenodo release (click here to download)](https://zenodo.org/record/7232051#.Y1HDKnbMIuU) and consists of satellite images and associated labels made using Doodler. The imagery dataset consists of a time-series of Landsat-8 visible-spectrum (RGB) images of Cape Hatteras National Seashore, courtesy of the U.S. Geological Survey. Imagery spans the period February 2015 to September 2021.
+We have 43 images and corresponding label images of Cape Hatteras National Seashore. Imagery is obtained from [this Zenodo release (click here to download)](https://zenodo.org/record/8170543) and consists of satellite images and associated labels made using Doodler. The imagery dataset consists of a time-series of Landsat-8 visible-spectrum (RGB) images of Cape Hatteras National Seashore, courtesy of the U.S. Geological Survey. Imagery spans the period February 2015 to September 2021.
 
 We recommend that you download this dataset, unzip it, and test Gym with it. Once you have confirmed that Gym works with this test data, you can then go on to test Gym with your own data with the confidence that Gym works on your machine. This sample data is also useful as a template for your own data, which must be organized in the same way as the test data. The folder structure is
 
@@ -40,7 +40,7 @@ An explanation of these files is as follows:
 
 When preparing your own data for Gym model training, you should closely follow the above folder structure. Your top level folder (in this case, `my_segmentation_gym_datasets`) should be named something relevant to your project. Likewise, your specific data (in this case, `capehatteras_data`) would have a different name. The folder names `fromDoodler`, `npzForModel`, and `toPredict` may optionally be named something else. However, you MUST have a folder named `config` and another named `weights`, and finally another called `modelOut` under your top-level directory. For each `.h5` weights file, the program expects a `.json` config file with the same root name.
 
-The folder `npzForModel` is populated with `.npz` format files, when you run the `make_nd_datasets.py` script. The subfolders, named `aug_sample` and `noaug_sample`, are also created by the `make_nd_datasets.py` script. The folders `weights` and `modelOut` are populated with files when you run the `do_train.py` script. The folder `toPredict` are some test images that you'd like to use with the trained model. Ideally, those images are an independent set of images, distinct from the train and validation subsets. Within that folder, a subfolder called `out` is created by the `seg_images_in_folder.py` or `batch_seg_images_in_folders.py` script.
+The folder `npz4gym` is populated with `.npz` format files, when you run the `make_dataset.py` script. The subfolders, named `aug_sample` and `noaug_sample`, are also created by the `make_dataset.py` script. The folders `weights` and `modelOut` are populated with files when you run the `do_train.py` script. The folder `toPredict` are some test images that you'd like to use with the trained model. Ideally, those images are an independent set of images, distinct from the train and validation subsets. Within that folder, a subfolder called `out` is created by the `seg_images_in_folder.py` or `batch_seg_images_in_folders.py` script.
 
 So, in summary, when you start a new project, you have some folders that you populate with files, and others that get populated by Gym. Those you populate are
 
@@ -54,6 +54,8 @@ The following you create and the program populates:
 1. `npz4model`
 2. `weights`
 3. `modelOut`
+
+There are 4 models: 2 residual unets, a segformer, and a vanilla unet
 
 ### Test a model
 
